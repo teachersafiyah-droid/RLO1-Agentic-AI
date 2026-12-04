@@ -29,7 +29,7 @@ const wonder=[
 ['أنتظر تعليمات إضافية دون تواصل.','قد يُهدر الانتظار وقتًا ويزيد الارتباك لدى الفريق.']];
 function renderWonder(){const el=$('#wonder');el.innerHTML='';wonder.forEach((a,i)=>{const b=option(a[0],()=>{state.wonder=i;save();renderWonder();note('wonderFeed',a[1]+' ستظهر إجابتك في المرآة.');done(2);});b.className='wonder-choice'+(state.wonder===i?' active':'');const info=document.createElement('span');info.textContent='اضغطي لمعرفة أثر الاستجابة';b.append(info);el.append(b);});}renderWonder();
 const understand=['أقبل حكم المحاكاة دون سؤال.','أقارن افتراضاتها بأدلة الحالة وأثر القرار على الجودة والوقت والعلاقة.','أختار الحل الأسرع فقط.'];
-understand.forEach((a,i)=>$('#understandQuiz').append(option(a,()=>{state.understand=i;save();$('#understandQuiz button').forEach((b,j)=>b.classList.toggle('selected',i===j));note('understandFeed',i===1?'صحيح: المحاكاة تثير التفكير، لكنها لا تملك جميع تفاصيل العمل الحقيقي.':'يجب مراجعة المعطيات وأثر كل قرار على الجودة والوقت والعلاقة.');if(i===1)done(3);})));
+understand.forEach((a,i)=>$('#understandQuiz').append(option(a,()=>{state.understand=i;save();Array.from(document.querySelectorAll('#understandQuiz button')).forEach((b,j)=>b.classList.toggle('selected',i===j));note('understandFeed',i===1?'صحيح: المحاكاة تثير التفكير، لكنها لا تملك جميع تفاصيل العمل الحقيقي.':'يجب مراجعة المعطيات وأثر كل قرار على الجودة والوقت والعلاقة.');if(i===1)done(3);})));
 const classData=[
 ['نبي الشرح كله في صورة واحدة','ظاهر','وصف للحل المطلوب وليس لحاجة المتعلمات.'],
 ['المتعلمات يواجهن صعوبة في تذكر خطوات النشاط','حقيقي','يوضح مشكلة تعليمية يمكن التحقق منها.'],
